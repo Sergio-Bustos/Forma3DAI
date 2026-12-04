@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forma3D AI | Explora y visualiza modelos 3D GLB</title>
+<meta name="description" content="Forma3D AI: estudio para explorar, visualizar y exportar modelos 3D GLB directamente en tu navegador.">
+<meta name="theme-color" content="#07080f"><link rel="icon" type="image/svg+xml" href="icono.svg"><link rel="apple-touch-icon" href="icono.svg">
+<link rel="preload" href="font_archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="styles.css"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-cubo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" d="M12 3 20 7.5v9L12 21l-8-4.5v-9ZM4 7.5l8 4.5 8-4.5M12 12v9"/></symbol>
+<symbol id="i-son" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></g></symbol>
+<symbol id="i-mudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></g></symbol>
+<symbol id="i-espacio" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-modelos" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M4 4h6.5v6.5H4zM13.5 4H20v6.5h-6.5zM4 13.5h6.5V20H4zM13.5 13.5H20V20h-6.5z"/></symbol>
+<symbol id="i-imagen" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="m4 16 4.5-4.5 3.5 3.5 3-3 5 5"/><circle cx="15.5" cy="9.5" r="1.2"/></g></symbol>
+<symbol id="i-ajustes" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h8M18 7h2M4 17h2M12 17h8"/><circle cx="15" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/></g></symbol>
+<symbol id="i-volver" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m10 6-6 6 6 6M4 12h16"/></symbol>
+<symbol id="i-subir" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v4h14v-4"/></symbol>
+<symbol id="i-bajar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"/></symbol>
+<symbol id="i-centrar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/></g></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5"/></symbol>
+<symbol id="i-rotar" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3M18 3v4h-4M6 21v-4h4"/></symbol>
+<symbol id="i-luz" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-rejilla" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M4 4h16v16H4zM4 9.3h16M4 14.7h16M9.3 4v16M14.7 4v16"/></symbol>
+<symbol id="i-malla" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" d="M3 18 9 6l5 8 3-5 4 9zM9 6l5 8"/></symbol>
+<symbol id="i-fondo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.4-1.8-.4-1.2.4-2.2 1.6-2.2H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="8" cy="11" r=".9"/><circle cx="11" cy="7.5" r=".9"/><circle cx="15.5" cy="8.5" r=".9"/></g></symbol>
+<symbol id="i-foto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 8h3l1.5-2.5h7L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.2"/></g></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></g></symbol>
+<symbol id="i-mover" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M3 12h18M12 3 9.5 5.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5"/></symbol>
+<symbol id="i-capa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+<symbol id="i-archivo" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M7 3h7l5 5v13H7zM14 3v5h5"/></symbol>
+<symbol id="i-disco" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" d="M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+<symbol id="i-movil" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2"/></symbol>
+<symbol id="i-papelera" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7"/></symbol>
+</svg>
+
+<div id="en" role="dialog" aria-modal="true" aria-label="Bienvenida">
+  <div class="en-iris" id="en-iris" aria-hidden="true"></div>
+  <div class="en-fx" aria-hidden="true"><i class="en-suelo"></i><i class="en-brillo"></i></div>
+  <div class="en-centro">
+    <div class="en-esc" aria-hidden="true">
+      <i class="en-aro"></i><i class="nucleo"></i>
+      <div class="cubo-w"><div class="cubo" id="cubo"><b class="cara c1"></b><b class="cara c2"></b><b class="cara c3"></b><b class="cara c4"></b><b class="cara c5"></b><b class="cara c6"></b></div></div>
+    </div>
+    <p class="en-nom">Forma3D AI</p>
+    <p class="en-sub">Estudio de creación y visualización de modelos 3D</p>
+    <div class="en-carga" id="en-carga"><span class="en-barra"><i id="en-bar"></i></span><span class="en-pct" id="en-pct">0%</span></div>
+    <button class="btn btn-r en-btn" id="en-abrir" type="button" disabled>Entrar</button>
+    <button class="en-son" id="en-son" type="button" aria-pressed="true"><svg class="on" aria-hidden="true"><use href="#i-son"/></svg><svg class="off" aria-hidden="true"><use href="#i-mudo"/></svg><span>Sonido activado</span></button>
+  </div>
+</div>
+
+<header class="hd" id="hd"><div class="hd-in" id="hd-in">
+  <a class="hd-marca" href="#inicio" aria-label="Forma3D AI, inicio"><svg aria-hidden="true"><use href="#i-cubo"/></svg><span class="hd-nom">Forma3D<span>AI</span></span></a>
+  <nav class="hd-nav" aria-label="Principal" id="hd-nav"><i class="hd-ind" id="hd-ind" aria-hidden="true"></i><a href="#inicio">Inicio</a><a href="#galeria">Explorar modelos</a><a href="#como-funciona">Cómo funciona</a><a href="#caracteristicas">Características</a></nav>
+  <div class="hd-acc">
+    <button class="btn btn-r hd-cta" type="button" data-go="home"><svg aria-hidden="true"><use href="#i-cubo"/></svg><span>Abrir estudio</span></button>
+    <button class="icono-b" id="son" type="button" aria-label="Sonido de clic" aria-pressed="true"><svg class="on" aria-hidden="true"><use href="#i-son"/></svg><svg class="off" aria-hidden="true"><use href="#i-mudo"/></svg></button>
+    <button class="icono-b hd-menu" id="menu-abrir" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span class="bur" aria-hidden="true"><i></i><i></i><i></i></span></button>
+  </div>
+  <div class="prog" id="prog" aria-hidden="true"></div>
+</div></header>
+<div class="menu" id="menu" hidden><div class="menu-fondo" aria-hidden="true"></div>
+  <nav aria-label="Menú móvil"><a href="#inicio">Inicio</a><a href="#galeria">Explorar modelos</a><a href="#como-funciona">Cómo funciona</a><a href="#caracteristicas">Características</a></nav>
+  <div class="menu-pie"><button class="btn btn-r" type="button" data-go="home"><svg aria-hidden="true"><use href="#i-cubo"/></svg>Abrir estudio</button><p class="menu-datos">Todo funciona en tu navegador</p></div>
+</div>
+
+<main id="inicio">
+<section class="pt" id="pt"><div class="pt-fondo" aria-hidden="true"><i class="pt-malla"></i></div>
+<div class="cont pt-in">
+  <div class="pt-txt-c"><h1 id="pt-t">De una imagen a una nueva dimensión.</h1>
+    <p class="pt-txt">Explora, visualiza y trabaja con modelos 3D en un espacio diseñado para dar vida a tus ideas.</p>
+    <div class="pt-acc"><a class="btn btn-l" href="#galeria">Explorar modelos</a><button class="btn btn-r" type="button" data-go="home"><svg aria-hidden="true"><use href="#i-cubo"/></svg>Abrir estudio</button></div>
+    <p class="pt-desde"><b>8</b> modelos GLB reales · carga los tuyos</p></div>
+  <div class="pt-esc">
+    <div class="f-h3d"><i class="pt-halo" aria-hidden="true"></i><i class="pt-aro a1" aria-hidden="true"></i><i class="pt-aro a2" aria-hidden="true"></i>
+      <canvas id="hc" aria-label="Modelo 3D interactivo"></canvas>
+      <span class="chip chip-n" id="hc-n" aria-live="polite">Robot</span><span class="chip chip-h">Arrastra para rotar</span></div>
+    <div class="dock" id="dock" role="group" aria-label="Elegir modelo"></div>
+  </div>
+</div></section>
+<div class="cinta" aria-hidden="true"><div class="cinta-pista" id="cinta"></div></div>
+
+<section class="sec" id="galeria"><div class="cont">
+  <div class="cab"><h2 class="tit h2">Galería de modelos</h2><p class="lead">Ocho archivos GLB reales, generados y cargados en tu navegador. Abre cualquiera en el visor.</p></div>
+  <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoría"></div>
+  <div class="grid" id="g1"></div>
+</div></section>
+
+<section class="sec oscuro" id="como-funciona"><div class="cont">
+  <div class="cab"><h2 class="tit h2">Cómo funciona</h2><p class="lead">Tres etapas. Todo ocurre en tu navegador: nada se sube a ningún servidor.</p></div>
+  <ol class="pasos" id="pasos"><li class="paso luz"><span class="paso-ic"><svg aria-hidden="true"><use href="#i-imagen"/></svg></span><span class="n">1</span><h3>Selecciona una imagen de referencia</h3><p>Carga un PNG, JPG o WEBP como referencia visual junto a tu modelo.</p><button class="btn btn-l" type="button" data-go="explore">Cargar referencia</button></li>
+  <li class="paso luz"><span class="paso-ic"><svg aria-hidden="true"><use href="#i-cubo"/></svg></span><span class="n">2</span><h3>Explora un modelo 3D</h3><p>Elige un modelo GLB de demostración o abre el tuyo (.glb / .gltf).</p><button class="btn btn-l" type="button" data-go="models">Ver modelos</button></li>
+  <li class="paso luz"><span class="paso-ic"><svg aria-hidden="true"><use href="#i-bajar"/></svg></span><span class="n">3</span><h3>Visualiza y exporta</h3><p>Ajusta cámara, materiales y transformación; descarga el resultado como GLB.</p><button class="btn btn-l" type="button" data-go="home">Abrir visor</button></li></ol>
+</div></section>
+
+<section class="sec" id="caracteristicas"><div class="cont">
+  <div class="cab"><h2 class="tit h2">Características</h2><p class="lead">Lo necesario para ver y preparar un modelo 3D, sin instalar nada.</p></div>
+  <ul class="feats">
+    <li class="feat luz f-g"><span class="feat-ic"><svg aria-hidden="true"><use href="#i-rotar"/></svg></span><h3>Visualización 3D interactiva</h3><p>Rota, acerca y desplaza con mouse o dedo.</p></li>
+    <li class="feat luz"><span class="feat-ic"><svg aria-hidden="true"><use href="#i-archivo"/></svg></span><h3>Compatibilidad con GLB</h3><p>Lectura de .glb y .gltf con GLTFLoader.</p></li>
+    <li class="feat luz"><span class="feat-ic"><svg aria-hidden="true"><use href="#i-disco"/></svg></span><h3>Carga de modelos locales</h3><p>Guardados en IndexedDB, sin servidor.</p></li>
+    <li class="feat luz"><span class="feat-ic"><svg aria-hidden="true"><use href="#i-centrar"/></svg></span><h3>Control de cámara</h3><p>Vistas, centrado y restablecimiento.</p></li>
+    <li class="feat luz"><span class="feat-ic"><svg aria-hidden="true"><use href="#i-fondo"/></svg></span><h3>Exploración de materiales</h3><p>Lista y edición de color por material.</p></li>
+    <li class="feat luz"><span class="feat-ic"><svg aria-hidden="true"><use href="#i-bajar"/></svg></span><h3>Descarga de archivos</h3><p>Original o exportación GLB transformada.</p></li>
+    <li class="feat luz f-g"><span class="feat-ic"><svg aria-hidden="true"><use href="#i-movil"/></svg></span><h3>Interfaz responsive</h3><p>Paneles que se reorganizan en móvil.</p></li>
+  </ul>
+</div></section>
+
+<section class="sec ct oscuro" id="estudio"><i class="ct-luz" aria-hidden="true"></i><div class="cont ct-grid"><div><h2 class="tit h2">Tu próxima idea también puede tener tres dimensiones.</h2></div><div class="ct-acc"><button class="btn btn-r" type="button" data-go="home"><svg aria-hidden="true"><use href="#i-cubo"/></svg>Abrir Forma3D Studio</button></div></div></section>
+</main>
+<footer class="ft"><div class="cont ft-in"><span class="hd-nom">Forma3D<span>AI</span></span><span>Sin backend: no genera modelos con IA</span><span>© <span id="anio"></span> Forma3D AI</span></div></footer>
+
+<div id="st" role="dialog" aria-label="Forma3D Studio" aria-hidden="true">
+  <header class="st-top"><span class="logo">Forma<i>3D</i> Studio</span>
+    <button class="ib snd" type="button" aria-label="Sonido"><svg aria-hidden="true"><use href="#i-son"/></svg></button>
+    <button class="ib" id="cl2" type="button" aria-label="Volver al sitio"><svg aria-hidden="true"><use href="#i-x"/></svg></button></header>
+  <aside id="sb"><div class="logo"><svg aria-hidden="true"><use href="#i-cubo"/></svg><span>Forma<i>3D</i> Studio</span></div>
+    <nav class="sb-nav" aria-label="Estudio">
+      <button data-v="home" class="on"><svg aria-hidden="true"><use href="#i-cubo"/></svg><span>Visor</span></button>
+      <button data-v="space"><svg aria-hidden="true"><use href="#i-espacio"/></svg><span>Mi espacio</span></button>
+      <button data-v="models"><svg aria-hidden="true"><use href="#i-modelos"/></svg><span>Modelos</span></button>
+      <button data-v="explore"><svg aria-hidden="true"><use href="#i-imagen"/></svg><span>Explorar</span></button>
+      <button data-v="set"><svg aria-hidden="true"><use href="#i-ajustes"/></svg><span>Ajustes</span></button></nav>
+    <div class="sb-pie"><button type="button" class="snd" id="son2"><svg aria-hidden="true"><use href="#i-son"/></svg><span>Sonido: sí</span></button><button class="x" id="cl" type="button"><svg aria-hidden="true"><use href="#i-volver"/></svg><span>Volver al sitio</span></button></div></aside>
+  <main>
+    <section class="p on" id="home">
+      <div class="vw" id="vw"><canvas id="cv"></canvas>
+        <div class="top"><div class="top-n"><b id="nm">—</b><small id="fm"></small></div>
+          <label class="ib ib-p" id="cargar" title="Cargar GLB o GLTF"><svg aria-hidden="true"><use href="#i-subir"/></svg><span>Cargar GLB</span><input type="file" id="f1" accept=".glb,.gltf" hidden></label></div>
+        <div class="ov on" id="ld"><div><div class="sp"></div><p>Preparando modelos…</p></div></div>
+        <div class="ov" id="er"><div><b>No se pudo cargar el modelo</b><p id="em"></p></div></div>
+        <div class="fondos" id="fondos" hidden role="group" aria-label="Color de fondo">
+          <button class="sw" data-bg="radial-gradient(circle at 50% 40%,#1b1745,#080912)" style="--c:#1b1745" aria-label="Violeta"></button><button class="sw" data-bg="#05060d" style="--c:#05060d" aria-label="Negro"></button><button class="sw" data-bg="#2a2f45" style="--c:#2a2f45" aria-label="Gris"></button><button class="sw" data-bg="linear-gradient(160deg,#0f3d4a,#07121a)" style="--c:#0f3d4a" aria-label="Turquesa"></button><button class="sw" data-bg="#e8eaf2" style="--c:#e8eaf2" aria-label="Claro"></button></div>
+        <div class="tl" role="toolbar" aria-label="Herramientas del visor">
+          <div class="seg" role="group" aria-label="Vistas"><button class="on" data-cam="i" title="Vista libre">Libre</button><button data-cam="f" title="Vista frontal">Frente</button><button data-cam="s" title="Vista lateral">Lado</button><button data-cam="t" title="Vista superior">Arriba</button></div>
+          <span class="sep"></span>
+          <button class="ib" id="b-c" data-tip="Centrar" aria-label="Centrar"><svg aria-hidden="true"><use href="#i-centrar"/></svg></button>
+          <button class="ib" id="b-r" data-tip="Restablecer cámara" aria-label="Restablecer cámara"><svg aria-hidden="true"><use href="#i-reset"/></svg></button>
+          <span class="sep"></span>
+          <button class="ib" id="b-a" data-tip="Auto-rotar" aria-label="Auto-rotar" aria-pressed="false"><svg aria-hidden="true"><use href="#i-rotar"/></svg></button>
+          <button class="ib on" id="b-l" data-tip="Luces" aria-label="Luces" aria-pressed="true"><svg aria-hidden="true"><use href="#i-luz"/></svg></button>
+          <button class="ib" id="b-g" data-tip="Rejilla" aria-label="Rejilla" aria-pressed="false"><svg aria-hidden="true"><use href="#i-rejilla"/></svg></button>
+          <button class="ib" id="b-w" data-tip="Malla" aria-label="Ver malla" aria-pressed="false"><svg aria-hidden="true"><use href="#i-malla"/></svg></button>
+          <span class="sep"></span>
+          <button class="ib" id="b-bg" data-tip="Fondo" aria-label="Color de fondo" aria-expanded="false"><svg aria-hidden="true"><use href="#i-fondo"/></svg></button>
+          <button class="ib" id="b-f" data-tip="Captura PNG" aria-label="Captura PNG"><svg aria-hidden="true"><use href="#i-foto"/></svg></button>
+        </div>
+      </div>
+      <aside id="pn" aria-label="Inspector">
+        <button class="pn-asa" id="pn-t" type="button" aria-label="Mostrar u ocultar panel" aria-expanded="false"><i></i></button>
+        <div class="tabs" role="tablist" aria-label="Secciones del inspector">
+          <button role="tab" class="on" data-t="tp-modelo" aria-selected="true"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Modelo</span></button>
+          <button role="tab" data-t="tp-ajuste" aria-selected="false"><svg aria-hidden="true"><use href="#i-mover"/></svg><span>Ajustar</span></button>
+          <button role="tab" data-t="tp-mat" aria-selected="false"><svg aria-hidden="true"><use href="#i-capa"/></svg><span>Materiales</span></button>
+          <button role="tab" data-t="tp-exp" aria-selected="false"><svg aria-hidden="true"><use href="#i-bajar"/></svg><span>Exportar</span></button></div>
+        <div class="pn-cuerpo">
+          <div class="tp on" id="tp-modelo" role="tabpanel"><dl id="inf" class="stats"></dl><div id="rf"></div></div>
+          <div class="tp" id="tp-ajuste" role="tabpanel"><div id="tr"></div><button class="btn btn-l bloque" id="b-rt" type="button"><svg aria-hidden="true"><use href="#i-reset"/></svg>Restablecer valores</button></div>
+          <div class="tp" id="tp-mat" role="tabpanel"><div id="mt" class="mats"></div></div>
+          <div class="tp" id="tp-exp" role="tabpanel"><p class="pn-nota">Descarga el archivo tal como lo cargaste o con los cambios de posición, escala y rotación.</p>
+            <button class="exp" id="d2" type="button"><svg aria-hidden="true"><use href="#i-cubo"/></svg><span><b>Exportar GLB</b><small>Con tus cambios aplicados</small></span></button>
+            <button class="exp sec2" id="d1" type="button"><svg aria-hidden="true"><use href="#i-archivo"/></svg><span><b>Archivo original</b><small>Sin modificar</small></span></button>
+            <button class="exp sec2" id="d3" type="button"><svg aria-hidden="true"><use href="#i-foto"/></svg><span><b>Captura PNG</b><small>Vista actual, fondo transparente</small></span></button></div>
+        </div>
+      </aside>
+    </section>
+    <section class="p" id="models"><div class="pg"><header class="pg-cab"><h2>Modelos de demostración</h2><p>Ocho modelos GLB generados en tu navegador. Elige uno para abrirlo en el visor.</p></header><div class="mg" id="g2"></div></div></section>
+    <section class="p" id="explore"><div class="pg"><header class="pg-cab"><h2>Imagen de referencia</h2><p>Carga una imagen para tenerla a la vista mientras exploras un modelo.</p></header>
+      <label class="dz" id="dz"><input type="file" id="f2" accept="image/png,image/jpeg,image/webp" hidden><div id="dzt"><span class="dz-ic"><svg aria-hidden="true"><use href="#i-subir"/></svg></span><b>Arrastra una imagen o toca para elegir</b><p>PNG, JPG o WEBP</p></div></label>
+      <div id="rp" hidden><div class="rp-in"><img id="ri" alt="Referencia"><div><p id="rn"></p><div class="fila"><button class="btn btn-l" id="rc" type="button">Cambiar imagen</button><button class="btn btn-l" id="rd" type="button">Eliminar</button></div></div></div>
+        <div class="note"><b>Solo referencia visual.</b> Esta versión no tiene conexión a un servicio de IA, así que no convierte la imagen en un modelo 3D. Elige un modelo GLB de demostración para explorar junto a tu referencia:</div><div class="mg" id="g3"></div></div></div></section>
+    <section class="p" id="space"><div class="pg"><header class="pg-cab"><h2>Mi espacio</h2><p>Modelos que cargaste, guardados solo en este navegador.</p><label class="btn btn-r" style="cursor:pointer"><svg aria-hidden="true"><use href="#i-subir"/></svg>Cargar GLB / GLTF<input type="file" id="f3" accept=".glb,.gltf" hidden></label></header><div class="mg" id="g4"></div></div></section>
+    <section class="p" id="set"><div class="pg pg-s"><header class="pg-cab"><h2>Ajustes</h2><p>Se aplican a todo el estudio.</p></header>
+      <div class="ajustes">
+        <div class="aj"><div><b>Calidad de render</b><small>Baja ahorra batería en celulares.</small></div><div class="seg" id="q" role="group" aria-label="Calidad de render"><button data-q="2" class="on">Alta</button><button data-q="1">Baja</button></div></div>
+        <div class="aj"><div><b>Sombras</b><small>Proyecta la sombra del modelo en el suelo.</small></div><label class="sw-t"><input type="checkbox" id="sh" checked><i></i><span class="sr">Sombras</span></label></div>
+        <div class="aj"><div><b>Borrar Mi espacio</b><small>Elimina los modelos guardados en este navegador.</small></div><button class="btn btn-l peligro" id="clr" type="button"><svg aria-hidden="true"><use href="#i-papelera"/></svg>Borrar</button></div>
+      </div></div></section>
+  </main>
+</div>
+<audio id="clic-audio" src="click.wav" preload="auto" playsinline></audio><div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
+<script src="script.js" defer></script></body></html>
