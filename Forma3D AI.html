@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Forma3D AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#07080f;--s:rgba(255,255,255,.04);--bd:rgba(255,255,255,.09);--v:#7c5cff;--b:#3b82f6;--t:#e8eaf6;--m:#8b90a8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:var(--bg)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -5%,#2a1d6b55,transparent),var(--bg);color:var(--t);font:400 16px/1.5 Inter,system-ui,sans-serif;overflow-x:hidden}
+button,select{font:inherit;color:inherit;cursor:pointer}
+.btn{border:1px solid var(--bd);background:var(--s);padding:.7rem 1.3rem;border-radius:12px;transition:.25s;backdrop-filter:blur(8px)}
+.btn:hover{border-color:var(--v);transform:translateY(-2px)}
+.pri{background:linear-gradient(135deg,var(--v),var(--b));border:0;box-shadow:0 8px 30px #7c5cff55;font-weight:600}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:calc(.9rem + env(safe-area-inset-top,0px)) 5vw .9rem;transition:.3s}
+nav.sc{background:rgba(7,8,15,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.logo{font-weight:700;letter-spacing:.02em}.logo i{font-style:normal;background:linear-gradient(135deg,var(--v),var(--b));-webkit-background-clip:text;color:transparent}
+nav a{color:var(--m);text-decoration:none;margin:0 .9rem;font-size:.92rem;transition:.2s}nav a:hover{color:var(--t)}
+.w{padding:7rem 5vw 4rem;max-width:1200px;margin:auto}
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:1rem;padding-top:6rem}
+h1{font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1.05;margin:0 0 1rem;letter-spacing:-.03em}h1 em{font-style:normal;background:linear-gradient(120deg,#a78bfa,var(--b));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--m);font-size:1.15rem;max-width:30rem}.row{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.6rem}
+#hc{width:100%;height:min(70vh,560px);display:block;touch-action:pan-y;cursor:grab}
+h2{font-size:clamp(1.7rem,3.5vw,2.6rem);letter-spacing:-.02em;margin:0 0 .6rem}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.card{background:var(--s);border:1px solid var(--bd);border-radius:16px;padding:1.3rem;transition:.3s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:#7c5cff88;box-shadow:0 14px 40px #7c5cff22}
+.card b{display:block;margin:.3rem 0}.card p{margin:0;color:var(--m);font-size:.92rem}.n{color:var(--v);font-weight:700;font-size:.85rem}
+.mc{cursor:pointer;padding:0;text-align:left;border:1px solid var(--bd);background:var(--s);border-radius:16px;overflow:hidden;transition:.3s;color:var(--t)}
+.mc:hover{transform:translateY(-4px);border-color:var(--v)}.mc img,.mc .sk{width:100%;aspect-ratio:1;display:block;object-fit:cover;background:radial-gradient(circle,#1a1740,#0b0c18)}
+.mc span{display:block;padding:.7rem 1rem;font-size:.92rem}.mc small{color:var(--m);display:block}
+.sk{animation:pl 1.2s infinite alternate}@keyframes pl{to{opacity:.4}}
+.rv{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+.cta{text-align:center;padding:5rem 1rem;margin:3rem 5vw;border:1px solid var(--bd);border-radius:24px;background:radial-gradient(600px 250px at 50% 0,#7c5cff33,transparent),var(--s)}
+footer{text-align:center;color:var(--m);padding:2rem;font-size:.85rem}
+#st{position:fixed;inset:0;z-index:50;display:grid;grid-template-columns:200px 1fr;background:var(--bg);opacity:0;visibility:hidden;transform:translateY(40px) scale(.98);transition:.55s cubic-bezier(.2,.8,.2,1);padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#st.on{opacity:1;visibility:visible;transform:none}
+#sb{border-right:1px solid var(--bd);padding:1rem;display:flex;flex-direction:column;gap:.3rem;background:rgba(255,255,255,.02)}
+#sb button{background:none;border:0;text-align:left;padding:.65rem .8rem;border-radius:10px;color:var(--m);transition:.2s}
+#sb button:hover{background:var(--s);color:var(--t)}#sb button.on{background:#7c5cff26;color:#fff;box-shadow:inset 2px 0 var(--v)}
+#st main{overflow:auto;min-height:0;min-width:0}
+.p{display:none;height:100%;padding:0}.p.on{display:block;animation:fi .4s}.pad{padding:1.5rem}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}}
+#home.on{display:grid;grid-template-columns:1fr 300px}
+.vw{position:relative;min-height:0;background:radial-gradient(circle at 50% 40%,#1b1745,#080912)}
+#cv{width:100%;height:100%;display:block}
+.ov{position:absolute;inset:0;display:none;place-items:center;text-align:center;background:#07080fcc;padding:1rem;z-index:2}.ov.on{display:grid}
+.sp{width:34px;height:34px;border:3px solid var(--bd);border-top-color:var(--v);border-radius:50%;animation:sn .8s linear infinite;margin:auto}@keyframes sn{to{transform:rotate(360deg)}}
+.tl{position:absolute;left:.7rem;right:.7rem;bottom:.7rem;display:flex;gap:.4rem;flex-wrap:wrap;z-index:1}
+.tl .btn{padding:.4rem .7rem;font-size:.8rem;border-radius:9px;background:#0b0c1acc}.tl .btn.on{border-color:var(--v);background:#7c5cff33}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--bd);padding:0}
+.top{position:absolute;top:.7rem;left:.9rem;z-index:1;pointer-events:none}.top b{display:block}.top small{color:var(--m)}
+#pn{border-left:1px solid var(--bd);overflow:auto;padding:1rem;font-size:.85rem}
+#pn h4{margin:1rem 0 .5rem;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--m)}#pn h4:first-child{margin-top:0}
+.r{display:grid;grid-template-columns:54px 1fr 40px;gap:.4rem;align-items:center;margin:.2rem 0}.r input{width:100%;accent-color:var(--v)}.r output{color:var(--m);font-size:.75rem;text-align:right}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem}dt{color:var(--m)}dd{margin:0;word-break:break-all}
+.dz{display:grid;place-items:center;text-align:center;min-height:200px;border:2px dashed var(--bd);border-radius:18px;padding:1.5rem;cursor:pointer;transition:.3s;background:var(--s)}.dz:hover,.dz.dr{border-color:var(--v);background:#7c5cff14}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1rem;margin-top:1rem}
+.note{border:1px solid #3b82f655;background:#3b82f61a;border-radius:12px;padding:.9rem;margin:1rem 0;font-size:.92rem}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:#14152a;border:1px solid var(--v);padding:.7rem 1.1rem;border-radius:12px;opacity:0;transition:.3s;z-index:99;pointer-events:none;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){#hero{grid-template-columns:1fr;padding-top:5.5rem}#hc{height:46vh}nav .l{display:none}.g3,.g4{grid-template-columns:1fr 1fr}
+#st{grid-template-columns:1fr;grid-template-rows:1fr auto}#sb{order:2;flex-direction:row;overflow-x:auto;border:0;border-top:1px solid var(--bd);padding:.4rem}#sb .logo,#sb .x{display:none}#sb button{white-space:nowrap;padding:.6rem .7rem}
+#home.on{display:block}.vw{height:58vh}#pn{border:0;border-top:1px solid var(--bd)}}
+@media(max-width:520px){.g3,.g4{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav id="nv"><div class="logo">Forma<i>3D</i> AI</div><div class="l"><a href="#hero">Inicio</a><a href="#gal">Explorar modelos</a><a href="#how">Cómo funciona</a><a href="#feat">Características</a></div><button class="btn pri" data-go="home">Abrir estudio</button></nav>
+<section id="hero" class="w"><div><h1>De una imagen a una <em>nueva dimensión.</em></h1><p class="sub">Explora, visualiza y trabaja con modelos 3D en un espacio diseñado para dar vida a tus ideas.</p><div class="row"><a class="btn" href="#gal" style="text-decoration:none">Explorar modelos</a><button class="btn pri" data-go="home">Abrir estudio</button></div><p class="sub" style="font-size:.8rem;margin-top:1.5rem">Arrastra el modelo para rotarlo.</p></div><canvas id="hc"></canvas></section>
+<section id="how" class="w rv"><h2>Cómo funciona</h2><p class="sub">Todo ocurre en tu navegador. Nada se sube a ningún servidor.</p><div class="g3">
+<div class="card"><span class="n">01</span><b>Selecciona una imagen de referencia</b><p>Carga un PNG, JPG o WEBP como referencia visual junto a tu modelo.</p><button class="btn" style="margin-top:1rem" data-go="explore">Cargar referencia</button></div>
+<div class="card"><span class="n">02</span><b>Explora un modelo 3D</b><p>Elige un modelo GLB de demostración o abre el tuyo (.glb / .gltf).</p><button class="btn" style="margin-top:1rem" data-go="models">Ver modelos</button></div>
+<div class="card"><span class="n">03</span><b>Visualiza y exporta</b><p>Ajusta cámara, materiales y transformación; descarga el resultado como GLB.</p><button class="btn" style="margin-top:1rem" data-go="home">Abrir visor</button></div></div></section>
+<section id="gal" class="w rv"><h2>Galería de modelos</h2><p class="sub">Ocho archivos GLB reales, generados y cargados en tu navegador.</p><div class="g4" id="g1"></div></section>
+<section id="feat" class="w rv"><h2>Características</h2><div class="g4">
+<div class="card"><b>Visualización 3D interactiva</b><p>Rota, acerca y desplaza con mouse o dedo.</p></div><div class="card"><b>Compatibilidad con GLB</b><p>Lectura de .glb y .gltf con GLTFLoader.</p></div><div class="card"><b>Carga de modelos locales</b><p>Guardados en IndexedDB, sin servidor.</p></div><div class="card"><b>Control de cámara</b><p>Vistas, centrado y restablecimiento.</p></div><div class="card"><b>Exploración de materiales</b><p>Lista y edición de color por material.</p></div><div class="card"><b>Descarga de archivos</b><p>Original o exportación GLB transformada.</p></div><div class="card"><b>Interfaz responsive</b><p>Paneles que se reorganizan en móvil.</p></div></div></section>
+<div class="cta rv"><h2>Tu próxima idea también puede tener tres dimensiones.</h2><button class="btn pri" style="margin-top:1rem" data-go="home">Abrir Forma3D Studio</button></div>
+<footer>Forma3D AI · Aplicación 100 % frontend. No genera modelos con IA: visualiza y gestiona archivos 3D.</footer>
+
+<div id="st"><aside id="sb"><div class="logo" style="padding:.5rem .8rem 1rem">Forma<i>3D</i> Studio</div>
+<button data-v="home" class="on">Inicio</button><button data-v="space">Mi espacio</button><button data-v="models">Modelos</button><button data-v="explore">Explorar</button><button data-v="set">Ajustes</button><button class="x" id="cl" style="margin-top:auto">← Volver al sitio</button></aside>
+<main>
+<section class="p on" id="home"><div class="vw" id="vw"><canvas id="cv"></canvas>
+<div class="top"><b id="nm">—</b><small id="fm"></small></div>
+<div class="ov on" id="ld"><div><div class="sp"></div><p>Preparando modelos…</p></div></div><div class="ov" id="er"><div><b>No se pudo cargar el modelo</b><p id="em" style="color:var(--m)"></p></div></div>
+<div class="tl"><button class="btn" id="b-c">Centrar</button><button class="btn" id="b-r">Restablecer</button><button class="btn" data-cam="f">Frente</button><button class="btn" data-cam="s">Lado</button><button class="btn" data-cam="t">Arriba</button><button class="btn" id="b-a">Auto-rotar</button><button class="btn on" id="b-l">Luces</button>
+<button class="sw" data-bg="radial-gradient(circle at 50% 40%,#1b1745,#080912)" style="background:#1b1745"></button><button class="sw" data-bg="#05060d" style="background:#05060d"></button><button class="sw" data-bg="#2a2f45" style="background:#2a2f45"></button><button class="sw" data-bg="#e8eaf2" style="background:#e8eaf2"></button>
+<label class="btn" style="cursor:pointer">Cargar GLB<input type="file" id="f1" accept=".glb,.gltf" hidden></label></div></div>
+<aside id="pn"><h4>Información del archivo</h4><dl id="inf"></dl><h4>Transformación</h4><div id="tr"></div><button class="btn" id="b-rt" style="width:100%;margin-top:.5rem;padding:.4rem">Restablecer valores</button><h4>Materiales</h4><div id="mt"></div><h4>Exportación</h4><div style="display:grid;gap:.4rem"><button class="btn" id="d1">Descargar archivo original</button><button class="btn pri" id="d2">Exportar GLB (con cambios)</button></div><div id="rf"></div></aside></section>
+<section class="p" id="models"><div class="pad"><h2>Modelos de demostración</h2><div class="mg" id="g2"></div></div></section>
+<section class="p" id="explore"><div class="pad"><h2>Imagen de referencia</h2>
+<label class="dz" id="dz"><input type="file" id="f2" accept="image/png,image/jpeg,image/webp" hidden><div id="dzt"><b>Arrastra una imagen o toca para elegir</b><p style="color:var(--m)">PNG, JPG o WEBP</p></div></label>
+<div id="rp" hidden><img id="ri" alt="Referencia" style="max-width:100%;max-height:300px;border-radius:14px;margin-top:1rem"><p id="rn"></p><div class="row" style="margin:0"><button class="btn" id="rc">Cambiar imagen</button><button class="btn" id="rd">Eliminar</button></div>
+<div class="note"><b>Solo referencia visual.</b> Esta versión no tiene conexión a un servicio de IA, así que no convierte la imagen en un modelo 3D. Elige un modelo GLB de demostración para explorar junto a tu referencia:</div><div class="mg" id="g3"></div></div></div></section>
+<section class="p" id="space"><div class="pad"><h2>Mi espacio</h2><p style="color:var(--m)">Modelos que cargaste, guardados solo en este navegador.</p><label class="btn" style="cursor:pointer;display:inline-block">Cargar GLB / GLTF<input type="file" id="f3" accept=".glb,.gltf" hidden></label><div class="mg" id="g4"></div></div></section>
+<section class="p" id="set"><div class="pad"><h2>Ajustes</h2><p>Calidad de render <select id="q"><option value="2">Alta</option><option value="1">Baja (ahorra batería)</option></select></p><p><label><input type="checkbox" id="sh" checked> Sombras</label></p><p><button class="btn" id="clr">Borrar Mi espacio</button></p></div></section>
+</main></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],T=THREE,D=Math.PI/180;
+let Q=Math.min(devicePixelRatio,2),tt;
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2600)};
+const dl=(b,n)=>{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+const kb=n=>n>1048576?(n/1048576).toFixed(2)+' MB':(n/1024).toFixed(1)+' KB';
+/* ---- modelos procedurales (se exportan a GLB real al iniciar) ---- */
+const mt=(c,m=.4,r=.45,e)=>new T.MeshStandardMaterial({color:c,metalness:m,roughness:r,emissive:e||0,emissiveIntensity:e?1.3:0});
+const P=(g,m,x,y,z,n,rx,rz)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.name=n||'Pieza';if(rx)o.rotation.x=rx;if(rz)o.rotation.z=rz;return o};
+const B=(w,h,d)=>new T.BoxGeometry(w,h,d),C=(r,h,s=32)=>new T.CylinderGeometry(r,r,h,s),S=r=>new T.SphereGeometry(r,24,16);
+const G=(...a)=>{const g=new T.Group();g.add(...a);return g};
+const DEMO=[
+{id:'robot',n:'Robot',c:'Personaje',f:()=>{const a=mt(0xc9ccdd,.6,.3),d=mt(0x2b2f4a,.5,.5),e=mt(0x22d3ee,0,.3,0x22d3ee);return G(P(B(.9,1,.6),a,0,.9,0,'Torso'),P(B(.7,.55,.55),a,0,1.75,0,'Cabeza'),P(S(.09),e,-.17,1.78,.28,'Ojo'),P(S(.09),e,.17,1.78,.28,'Ojo'),P(C(.03,.35),d,0,2.2,0,'Antena'),P(S(.07),mt(0x7c5cff,0,.3,0x7c5cff),0,2.4,0,'Luz'),P(B(.2,.8,.2),d,-.62,.95,0,'Brazo'),P(B(.2,.8,.2),d,.62,.95,0,'Brazo'),P(B(.25,.5,.3),d,-.22,.25,0,'Pierna'),P(B(.25,.5,.3),d,.22,.25,0,'Pierna'))}},
+{id:'car',n:'Automóvil',c:'Vehículo',f:()=>{const p=mt(0x6d4aff,.8,.22),k=mt(0x111118,.2,.8);return G(P(B(2.4,.5,1),p,0,.45,0,'Carrocería'),P(B(1.2,.45,.9),mt(0x9fd4ff,.9,.1),-.1,.92,0,'Cabina'),...[[-.8,.5],[.8,.5],[-.8,-.5],[.8,-.5]].map(([x,z])=>P(C(.28,.2),k,x,.28,z*1.1,'Rueda',Math.PI/2)))}},
+{id:'chair',n:'Silla',c:'Mobiliario',f:()=>{const w=mt(0xb07a4a,0,.7),s=mt(0x4a5fd0,0,.9);return G(P(B(1,.12,1),s,0,.6,0,'Asiento'),P(B(1,.9,.12),s,0,1.1,-.44,'Respaldo'),...[[-.4,-.4],[.4,-.4],[-.4,.4],[.4,.4]].map(([x,z])=>P(B(.1,.6,.1),w,x,.3,z,'Pata')))}},
+{id:'lamp',n:'Lámpara',c:'Iluminación',f:()=>{const m=mt(0x1d1f33,.8,.3);return G(P(C(.4,.08),m,0,.04,0,'Base'),P(C(.04,1.6),m,0,.88,0,'Soporte'),P(new T.CylinderGeometry(.25,.55,.5,32,1,true),new T.MeshStandardMaterial({color:0xe9d5ff,roughness:.6,side:T.DoubleSide}),0,1.8,0,'Pantalla'),P(S(.15),mt(0xfff1b0,0,.3,0xffe58a),0,1.65,0,'Bombilla'))}},
+{id:'head',n:'Auriculares',c:'Audio',f:()=>{const m=mt(0x25264a,.6,.35),a=mt(0x7c5cff,.5,.3);return G(P(new T.TorusGeometry(.7,.06,16,48,Math.PI),m,0,0,0,'Diadema'),P(C(.3,.22),a,-.7,0,0,'Almohadilla L',0,Math.PI/2),P(C(.3,.22),a,.7,0,0,'Almohadilla R',0,Math.PI/2),P(C(.22,.3),m,-.82,0,0,'Carcasa L',0,Math.PI/2),P(C(.22,.3),m,.82,0,0,'Carcasa R',0,Math.PI/2))}},
+{id:'cam',n:'Cámara',c:'Fotografía',f:()=>{const b=mt(0x1c1d2b,.5,.5);return G(P(B(1.4,.8,.6),b,0,.5,0,'Cuerpo'),P(C(.3,.5),mt(0x8890b0,.9,.2),0,.5,.5,'Objetivo',Math.PI/2),P(C(.2,.1),mt(0x3b82f6,.9,.05),0,.5,.78,'Cristal',Math.PI/2),P(B(.5,.18,.3),b,-.3,1,0,'Visor'),P(B(.25,.12,.1),mt(0xeeeeee,0,.4),.5,.95,.3,'Flash'))}},
+{id:'deco',n:'Objeto decorativo',c:'Decoración',f:()=>G(P(C(.5,.15),mt(0x1d1f33,.3,.6),0,.08,0,'Pedestal'),P(new T.TorusKnotGeometry(.5,.16,128,16),mt(0xe0b34f,1,.2),0,.95,0,'Nudo')) },
+{id:'table',n:'Mesa con estante',c:'Mobiliario',f:()=>{const w=mt(0x8a5a36,0,.65);return G(P(B(2,.1,1.1),w,0,1,0,'Tablero'),P(B(1.8,.06,.9),w,0,.4,0,'Estante'),...[[-.9,-.48],[.9,-.48],[-.9,.48],[.9,.48]].map(([x,z])=>P(B(.1,1,.1),mt(0x2a2c40,.6,.4),x,.5,z,'Pata')))}}];
+const dis=o=>{if(o.isMesh){o.geometry.dispose();[].concat(o.material).forEach(m=>{for(const k in m)if(m[k]&&m[k].isTexture)m[k].dispose();m.dispose()})}};
+const VIEWS={i:[3.2,2,4.6],f:[0,.4,6],s:[6,.4,0],t:[0,6.2,.01]};
+const VS=[];
+class V{constructor(cv,o={}){this.cv=cv;const r=this.r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:!!o.pd});r.shadowMap.enabled=true;r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;
+const s=this.s=new T.Scene(),c=this.c=new T.PerspectiveCamera(38,1,.1,100);s.add(new T.HemisphereLight(0xcfd8ff,0x20204a,.8));
+const k=this.key=new T.DirectionalLight(0xffffff,1.5);k.position.set(3,5,3);k.castShadow=true;k.shadow.mapSize.set(1024,1024);Object.assign(k.shadow.camera,{left:-3,right:3,top:3,bottom:-3});s.add(k);
+this.rim=new T.PointLight(0x7c5cff,1.8,0);this.rim.position.set(-3,2,-3);this.fill=new T.PointLight(0x3b82f6,1.2,0);this.fill.position.set(3,1,-2);s.add(this.rim,this.fill);
+this.gr=new T.Mesh(new T.PlaneGeometry(20,20),new T.ShadowMaterial({opacity:.35}));this.gr.rotation.x=-Math.PI/2;this.gr.receiveShadow=true;s.add(this.gr);
+this.pivot=new T.Group();s.add(this.pivot);this.t={};this.k=1;this.vis=false;this.fix=o.fixed;
+this.ctl=new T.OrbitControls(c,cv);this.ctl.enableDamping=true;this.cam('i');
+if(o.fixed){r.setSize(o.fixed,o.fixed,false);c.aspect=1;c.updateProjectionMatrix()}else{VS.push(this);new ResizeObserver(()=>this.rs()).observe(cv.parentElement);new IntersectionObserver(e=>this.vis=e[0].isIntersecting).observe(cv);this.rs();
+const L=t=>{requestAnimationFrame(L);if(!this.vis)return;if(this.k<1){this.k=Math.min(1,this.k+.04);this.ap()}if(this.fl)this.pivot.position.y=(this.t.py||0)+Math.sin(t/900)*.09;this.ctl.update();r.render(s,c)};requestAnimationFrame(L)}}
+rs(){const p=this.cv.parentElement,w=p.clientWidth,h=this.cv===$('#hc')?this.cv.clientHeight:p.clientHeight;if(!w||!h)return;this.r.setPixelRatio(Math.min(devicePixelRatio,Q));this.r.setSize(w,h,false);this.c.aspect=w/h;this.c.updateProjectionMatrix()}
+cam(k){this.c.position.set(...VIEWS[k]);this.ctl.target.set(0,0,0);this.ctl.update()}
+ap(){const e=1-Math.pow(1-this.k,3),t=this.t,p=this.pivot;p.scale.setScalar(Math.max(t.s*e,.001));p.position.set(t.px,t.py,t.pz);p.rotation.set(t.rx*D,t.ry*D,t.rz*D)}
+set(obj,meta){if(this.inner){this.pivot.remove(this.inner);this.inner.traverse(dis)}
+const b=new T.Box3().setFromObject(obj),sz=b.getSize(new T.Vector3()),ct=b.getCenter(new T.Vector3()),sc=2/(Math.max(sz.x,sz.y,sz.z)||1);
+const inn=this.inner=new T.Group();inn.add(obj);obj.position.sub(ct);inn.scale.setScalar(sc);let me=0,tr=0;const ms=new Set();
+obj.traverse(o=>{if(o.isMesh){me++;o.castShadow=o.receiveShadow=true;const g=o.geometry;tr+=(g.index?g.index.count:g.attributes.position.count)/3;[].concat(o.material).forEach(m=>ms.add(m))}});
+this.pivot.add(inn);this.gr.position.y=-sz.y*sc/2-.001;this.t={s:1,px:0,py:0,pz:0,rx:0,ry:0,rz:0};this.k=this.fix?1:0;this.ap();
+this.info={...meta,dim:sz,me,tr:Math.round(tr),ms:[...ms]};this.onset&&this.onset(this)}
+parse(d,meta){return new Promise((ok,no)=>new T.GLTFLoader().parse(d,'',g=>{this.set(g.scene,meta);ok()},e=>no(e)))}
+async open(blob,name,tag){const ld=$('#ld'),er=$('#er');er.classList.remove('on');ld.classList.add('on');
+try{const gl=/\.gltf$/i.test(name);await this.parse(gl?await blob.text():await blob.arrayBuffer(),{name,fmt:gl?'GLTF':'GLB',tag,size:blob.size,blob});this.cam('i')}catch(e){$('#em').textContent='El archivo no es un GLB/GLTF válido o depende de recursos externos.';er.classList.add('on')}ld.classList.remove('on')}
+snap(){this.r.render(this.s,this.c);return this.cv.toDataURL('image/png')}}
+/* ---- datos demo ---- */
+const DM={};const tv=new V(document.createElement('canvas'),{fixed:256,pd:true});
+const exp=(o,cb)=>new T.GLTFExporter().parse(o,cb,{binary:true});
+const card=(d,fn)=>{const b=document.createElement('button');b.className='mc';b.innerHTML=(DM[d.id]?`<img alt="${d.n}" src="${DM[d.id].th}">`:'<div class="sk"></div>')+`<span>${d.n}<small>${d.c} · GLB</small></span>`;b.onclick=()=>fn(d);return b};
+const fill=(el,fn)=>{el.replaceChildren(...DEMO.map(d=>card(d,fn)))};
+const hv=new V($('#hc'));hv.fl=true;hv.ctl.autoRotate=true;hv.ctl.autoRotateSpeed=1.6;hv.ctl.enableZoom=false;hv.ctl.enablePan=false;hv.rim.intensity=3;
+const v=new V($('#cv'),{pd:true});
+const openDemo=d=>{const x=DM[d.id];if(x)v.open(new File([x.blob],d.id+'.glb',{type:'model/gltf-binary'}),d.id+'.glb','Demo: '+d.n)};
+const goDemo=d=>{go('home');openDemo(d)};
+(async()=>{for(const d of DEMO){try{const buf=await new Promise(ok=>exp(d.f(),ok));await tv.parse(buf,{});DM[d.id]={blob:new Blob([buf],{type:'model/gltf-binary'}),th:tv.snap()};
+if(d.id==='robot'){await hv.parse(buf.slice(0),{});hv.cam('i')}}catch(e){console.error(e)}}
+fill($('#g1'),goDemo);fill($('#g2'),goDemo);fill($('#g3'),goDemo);$('#ld').classList.remove('on');openDemo(DEMO[1])})();
+/* ---- panel ---- */
+const TR=[['s','Escala',.1,3,.01],['px','Pos X',-3,3,.05],['py','Pos Y',-3,3,.05],['pz','Pos Z',-3,3,.05],['rx','Rot X',-180,180,1],['ry','Rot Y',-180,180,1],['rz','Rot Z',-180,180,1]];
+$('#tr').innerHTML=TR.map(([k,l,a,b,s])=>`<div class="r"><span>${l}</span><input type="range" id="t-${k}" min="${a}" max="${b}" step="${s}"><output id="o-${k}"></output></div>`).join('');
+const sync=()=>TR.forEach(([k])=>{$('#t-'+k).value=v.t[k];$('#o-'+k).textContent=(+v.t[k]).toFixed(k==='s'?2:1)});
+TR.forEach(([k])=>$('#t-'+k).oninput=e=>{v.t[k]=+e.target.value;v.k=1;v.ap();sync()});
+$('#b-rt').onclick=()=>{v.t={s:1,px:0,py:0,pz:0,rx:0,ry:0,rz:0};v.ap();sync()};
+v.onset=x=>{const i=x.info,d=i.dim;$('#nm').textContent=i.name;$('#fm').textContent=i.tag||'Archivo local';sync();
+$('#inf').innerHTML=`<dt>Nombre</dt><dd>${i.name}</dd><dt>Formato</dt><dd>${i.fmt}</dd><dt>Tamaño</dt><dd>${kb(i.size)}</dd><dt>Dimensiones</dt><dd>${d.x.toFixed(2)} × ${d.y.toFixed(2)} × ${d.z.toFixed(2)} u</dd><dt>Meshes</dt><dd>${i.me}</dd><dt>Triángulos</dt><dd>${i.tr.toLocaleString('es')}</dd>`;
+$('#mt').innerHTML=i.ms.map((m,n)=>`<div class="r" style="grid-template-columns:1fr auto"><span>${m.name||'Material '+(n+1)}</span>${m.color?`<input type="color" value="#${m.color.getHexString()}" data-i="${n}">`:''}</div>`).join('')||'Sin materiales';
+$$('#mt input').forEach(e=>e.oninput=()=>i.ms[e.dataset.i].color.set(e.value))};
+/* ---- controles ---- */
+$('#b-c').onclick=()=>{v.ctl.target.set(0,0,0);v.ctl.update()};$('#b-r').onclick=()=>v.cam('i');
+$$('[data-cam]').forEach(b=>b.onclick=()=>v.cam(b.dataset.cam));
+$('#b-a').onclick=e=>{v.ctl.autoRotate=!v.ctl.autoRotate;e.target.classList.toggle('on',v.ctl.autoRotate)};
+$('#b-l').onclick=e=>{const on=e.target.classList.toggle('on');v.key.visible=v.rim.visible=v.fill.visible=on};
+$$('[data-bg]').forEach(b=>b.onclick=()=>$('#vw').style.background=b.dataset.bg);
+$('#d1').onclick=()=>v.info?.blob?dl(v.info.blob,v.info.name):toast('No hay modelo cargado');
+$('#d2').onclick=()=>{if(!v.inner)return toast('No hay modelo cargado');exp(v.pivot,r=>dl(new Blob([r],{type:'model/gltf-binary'}),v.info.name.replace(/\.\w+$/,'')+'-forma3d.glb'),)};
+$('#q').onchange=e=>{Q=+e.target.value;VS.forEach(x=>x.rs())};$('#sh').onchange=e=>{v.key.castShadow=hv.key.castShadow=e.target.checked};
+/* ---- navegación ---- */
+function go(x){$('#st').classList.add('on');document.body.style.overflow='hidden';$$('.p').forEach(p=>p.classList.toggle('on',p.id===x));$$('#sb [data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===x));if(x==='space')gal();setTimeout(()=>v.rs(),60)}
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$$('#sb [data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$('#cl').onclick=()=>{$('#st').classList.remove('on');document.body.style.overflow=''};
+addEventListener('scroll',()=>$('#nv').classList.toggle('sc',scrollY>20));
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.1});$$('.rv').forEach(e=>io.observe(e));
+/* ---- IndexedDB / Mi espacio ---- */
+const db=new Promise((ok,no)=>{try{const q=indexedDB.open('forma3d',1);q.onupgradeneeded=()=>q.result.createObjectStore('m',{keyPath:'id'});q.onsuccess=()=>ok(q.result);q.onerror=()=>no()}catch(e){no()}});
+const tx=async(m,f)=>{const d=await db;return new Promise((ok,no)=>{const r=f(d.transaction('m',m).objectStore('m'));r.onsuccess=()=>ok(r.result);r.onerror=no})};
+async function gal(){const el=$('#g4');try{const a=(await tx('readonly',s=>s.getAll())).sort((x,y)=>y.date-x.date);
+el.replaceChildren(...(a.length?a.map(r=>{const d=document.createElement('div');d.className='mc';d.style.cursor='default';d.innerHTML=`<img alt="" src="${r.th}"><span>${r.name}<small>${r.fmt} · ${new Date(r.date).toLocaleDateString('es')}</small></span><div style="display:flex;gap:.4rem;padding:0 .8rem .8rem"><button class="btn" style="padding:.3rem .7rem">Abrir</button><button class="btn" style="padding:.3rem .7rem">Eliminar</button></div>`;
+const [o,x]=d.querySelectorAll('button');o.onclick=()=>{go('home');v.open(new File([r.blob],r.name),r.name)};x.onclick=async()=>{await tx('readwrite',s=>s.delete(r.id));gal()};return d}):[Object.assign(document.createElement('p'),{textContent:'Aún no has cargado modelos.',style:'color:var(--m)'})]))}catch(e){el.textContent='IndexedDB no está disponible en este navegador.'}}
+async function up(files){const f=files[0];if(!f)return;if(!/\.(glb|gltf)$/i.test(f.name))return toast('Selecciona un archivo .glb o .gltf');go('home');await v.open(f,f.name);
+if(!v.info||v.info.name!==f.name)return;try{await tx('readwrite',s=>s.put({id:Date.now()+Math.random(),name:f.name,fmt:v.info.fmt,date:Date.now(),blob:f,th:v.snap()}));toast('Guardado en Mi espacio')}catch(e){toast('Cargado (sin guardar en este navegador)')}}
+['#f1','#f3'].forEach(s=>$(s).onchange=e=>{up(e.target.files);e.target.value=''});
+$('#clr').onclick=async()=>{try{await tx('readwrite',s=>s.clear());toast('Mi espacio vaciado')}catch(e){toast('No se pudo borrar')}};
+/* ---- imagen de referencia ---- */
+let rurl;function setRef(f){if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type))return toast('Formato no admitido. Usa PNG, JPG o WEBP');
+rurl&&URL.revokeObjectURL(rurl);rurl=URL.createObjectURL(f);$('#ri').src=rurl;$('#rn').textContent=`${f.name} · ${f.type.split('/')[1].toUpperCase()} · ${kb(f.size)}`;$('#rp').hidden=false;$('#dz').hidden=true;
+$('#rf').innerHTML=`<h4>Referencia</h4><img src="${rurl}" alt="Referencia" style="width:100%;border-radius:10px">`}
+$('#f2').onchange=e=>{setRef(e.target.files[0]);e.target.value=''};
+$('#rc').onclick=()=>$('#f2').click();
+$('#rd').onclick=()=>{URL.revokeObjectURL(rurl);rurl=null;$('#ri').removeAttribute('src');$('#rp').hidden=true;$('#dz').hidden=false;$('#rf').innerHTML=''};
+const dz=$('#dz');['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('dr')}));['dragleave','drop'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.remove('dr')}));dz.addEventListener('drop',e=>setRef(e.dataTransfer.files[0]));
+</script></body></html>
