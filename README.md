@@ -5,7 +5,7 @@
 
 ### Estudio interactivo de visualización y personalización 3D
 
-<img src="icono.svg" width="110" alt="Logo de Forma3D AI">
+<img src="resources/images/icono.svg" width="110" alt="Logo de Forma3D AI">
 
 <br>
 
@@ -119,18 +119,23 @@ También puedes utilizar cualquier servidor HTTP estático.
 ```text
 Forma3DAI/
 │
-├── index.html          # Estructura principal de la aplicación
-├── styles.css          # Estilos, diseño adaptable y animaciones
-├── script.js           # Lógica e interacciones de la aplicación
-├── icono.svg           # Identidad gráfica e icono del proyecto
-│
-├── font_archivo.woff2  # Recurso tipográfico
-├── font_b400.woff2     # Variante tipográfica
-├── font_b500.woff2     # Variante tipográfica
-├── font_b600.woff2     # Variante tipográfica
-│
-├── click.wav           # Efecto de sonido de interacción
-└── whoosh.wav          # Efecto de sonido de transición
+├── index.html                # Estructura principal de la aplicación
+├── frontend/
+│   ├── css/
+│   │   └── styles.css        # Estilos, diseño adaptable y animaciones
+│   └── js/
+│       └── script.js         # Lógica e interacciones de la aplicación
+└── resources/
+    ├── fonts/
+    │   ├── font_archivo.woff2
+    │   ├── font_b400.woff2
+    │   ├── font_b500.woff2
+    │   └── font_b600.woff2
+    ├── images/
+    │   └── icono.svg         # Identidad gráfica e icono del proyecto
+    └── sounds/
+        ├── click.wav         # Efecto de sonido de interacción
+        └── whoosh.wav        # Efecto de sonido de transición
 ```
 
 ---

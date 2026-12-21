@@ -21,7 +21,7 @@ function suena(v){if(!SON)return;var c=ctx();
 function clicEntrada(run){var c=ctx(),ok=false;var go=()=>{if(ok)return;ok=true;if(SON)toca();run()};
   if(SON&&c&&c.state!=="running"&&c.resume){try{var r=c.resume();r&&r.then?r.then(go,go):go();setTimeout(go,250)}catch(e){go()}}else go()}
 var WB=null;
-function cargaW(){var c=ctx();if(!c)return;decodifica(c,"whoosh.wav",b=>{WB=b})}
+function cargaW(){var c=ctx();if(!c)return;decodifica(c,"resources/sounds/whoosh.wav",b=>{WB=b})}
 function woosh(){if(!SON)return;var c=AC;if(!c||!WB)return;var go=()=>{try{var s=c.createBufferSource();s.buffer=WB;var g=c.createGain();g.gain.value=1;s.connect(g);g.connect(c.destination);s.start(0)}catch(e){}};if(c.state!=="running"&&c.resume){try{var r=c.resume();r&&r.then?r.then(go,go):go()}catch(e){go()}}else go()}
 carga();cargaW();
 ["pointerdown","touchstart","keydown"].forEach(t=>window.addEventListener(t,desbloquea,{passive:true}));
