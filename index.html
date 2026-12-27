@@ -2,9 +2,10 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Forma3D AI | Explora y visualiza modelos 3D GLB</title>
 <meta name="description" content="Forma3D AI: estudio para explorar, visualizar y exportar modelos 3D GLB directamente en tu navegador.">
-<meta name="theme-color" content="#07080f"><link rel="icon" type="image/svg+xml" href="resources/images/icono.svg"><link rel="apple-touch-icon" href="resources/images/icono.svg">
-<link rel="preload" href="resources/fonts/font_archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="frontend/css/styles.css"></head>
+<meta name="theme-color" content="#0b0509"><link rel="icon" type="image/svg+xml" href="resources/images/icono.svg"><link rel="apple-touch-icon" href="resources/images/icono.svg">
+<link rel="preload" href="resources/fonts/font_archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="frontend/css/styles.css"><link rel="stylesheet" href="frontend/css/efectos.css"></head>
 <body>
+<canvas id="fondo3d" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-ok" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -51,7 +52,7 @@
 </div>
 
 <header class="hd" id="hd"><div class="hd-in" id="hd-in">
-  <a class="hd-marca" href="#inicio" aria-label="Forma3D AI, inicio"><svg aria-hidden="true"><use href="#i-cubo"/></svg><span class="hd-nom">Forma3D<span>AI</span></span></a>
+  <a class="hd-marca ir-inicio" href="#inicio" aria-label="Forma3D AI, inicio"><svg aria-hidden="true"><use href="#i-cubo"/></svg><span class="hd-nom">Forma3D<span>AI</span></span></a>
   <nav class="hd-nav" aria-label="Principal" id="hd-nav"><i class="hd-ind" id="hd-ind" aria-hidden="true"></i><a href="#inicio">Inicio</a><a href="#galeria">Explorar modelos</a><a href="#como-funciona">Cómo funciona</a><a href="#caracteristicas">Características</a></nav>
   <div class="hd-acc">
     <button class="btn btn-r hd-cta" type="button" data-go="home"><svg aria-hidden="true"><use href="#i-cubo"/></svg><span>Abrir estudio</span></button>
@@ -79,7 +80,7 @@
     <div class="dock" id="dock" role="group" aria-label="Elegir modelo"></div>
   </div>
 </div></section>
-<div class="cinta" aria-hidden="true"><div class="cinta-pista" id="cinta"></div></div>
+<div class="bandas" aria-hidden="true"><div class="cinta"><div class="cinta-pista" id="cinta"></div></div><div class="cinta c2"><div class="cinta-pista"><span>Gíralo</span><span>Píntalo</span><span>Muévelo</span><span>Expórtalo</span><span>Gíralo</span><span>Píntalo</span><span>Muévelo</span><span>Expórtalo</span><span>Gíralo</span><span>Píntalo</span><span>Muévelo</span><span>Expórtalo</span><span>Gíralo</span><span>Píntalo</span><span>Muévelo</span><span>Expórtalo</span></div></div></div>
 
 <section class="sec" id="galeria"><div class="cont">
   <div class="cab"><h2 class="tit h2">Galería de modelos</h2><p class="lead">Ocho archivos GLB reales, generados y cargados en tu navegador. Abre cualquiera en el visor.</p></div>
@@ -89,9 +90,9 @@
 
 <section class="sec oscuro" id="como-funciona"><div class="cont">
   <div class="cab"><h2 class="tit h2">Cómo funciona</h2><p class="lead">Tres etapas. Todo ocurre en tu navegador: nada se sube a ningún servidor.</p></div>
-  <ol class="pasos" id="pasos"><li class="paso luz"><span class="paso-ic"><svg aria-hidden="true"><use href="#i-imagen"/></svg></span><span class="n">1</span><h3>Selecciona una imagen de referencia</h3><p>Carga un PNG, JPG o WEBP como referencia visual junto a tu modelo.</p><button class="btn btn-l" type="button" data-go="explore">Cargar referencia</button></li>
-  <li class="paso luz"><span class="paso-ic"><svg aria-hidden="true"><use href="#i-cubo"/></svg></span><span class="n">2</span><h3>Explora un modelo 3D</h3><p>Elige un modelo GLB de demostración o abre el tuyo (.glb / .gltf).</p><button class="btn btn-l" type="button" data-go="models">Ver modelos</button></li>
-  <li class="paso luz"><span class="paso-ic"><svg aria-hidden="true"><use href="#i-bajar"/></svg></span><span class="n">3</span><h3>Visualiza y exporta</h3><p>Ajusta cámara, materiales y transformación; descarga el resultado como GLB.</p><button class="btn btn-l" type="button" data-go="home">Abrir visor</button></li></ol>
+  <ol class="pasos" id="pasos"><li class="paso luz"><div class="mini3d m-foto" aria-hidden="true"><div class="obj"><i></i><i></i><i></i></div></div><span class="n">1</span><h3>Selecciona una imagen de referencia</h3><p>Carga un PNG, JPG o WEBP como referencia visual junto a tu modelo.</p><button class="btn btn-l" type="button" data-go="explore">Cargar referencia</button></li>
+  <li class="paso luz"><div class="mini3d m-cubo" aria-hidden="true"><div class="obj"><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="n">2</span><h3>Explora un modelo 3D</h3><p>Elige un modelo GLB de demostración o abre el tuyo (.glb / .gltf).</p><button class="btn btn-l" type="button" data-go="models">Ver modelos</button></li>
+  <li class="paso luz"><div class="mini3d m-bajar" aria-hidden="true"><div class="obj"><i></i><i></i><i></i></div></div><span class="n">3</span><h3>Visualiza y exporta</h3><p>Ajusta cámara, materiales y transformación; descarga el resultado como GLB.</p><button class="btn btn-l" type="button" data-go="home">Abrir visor</button></li></ol>
 </div></section>
 
 <section class="sec" id="caracteristicas"><div class="cont">
@@ -107,15 +108,15 @@
   </ul>
 </div></section>
 
-<section class="sec ct oscuro" id="estudio"><i class="ct-luz" aria-hidden="true"></i><div class="cont ct-grid"><div><h2 class="tit h2">Tu próxima idea también puede tener tres dimensiones.</h2></div><div class="ct-acc"><button class="btn btn-r" type="button" data-go="home"><svg aria-hidden="true"><use href="#i-cubo"/></svg>Abrir Forma3D Studio</button></div></div></section>
+<section class="sec ct oscuro" id="estudio"><i class="ct-luz" aria-hidden="true"></i><div class="cont ct-grid"><div class="torre" aria-hidden="true"><div><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div><h2 class="tit h2">Tu próxima idea también puede tener tres dimensiones.</h2></div><div class="ct-acc"><button class="btn btn-r" type="button" data-go="home"><svg aria-hidden="true"><use href="#i-cubo"/></svg>Abrir Forma3D Studio</button></div></div></section>
 </main>
 <footer class="ft"><div class="cont ft-in"><span class="hd-nom">Forma3D<span>AI</span></span><span>Sin backend: no genera modelos con IA</span><span>© <span id="anio"></span> Forma3D AI</span></div></footer>
 
 <div id="st" role="dialog" aria-label="Forma3D Studio" aria-hidden="true">
-  <header class="st-top"><span class="logo">Forma<i>3D</i> Studio</span>
+  <header class="st-top"><button class="logo ir-inicio" type="button" aria-label="Forma3D, volver al inicio">Forma<i>3D</i> Studio</button>
     <button class="ib snd" type="button" aria-label="Sonido"><svg aria-hidden="true"><use href="#i-son"/></svg></button>
     <button class="ib" id="cl2" type="button" aria-label="Volver al sitio"><svg aria-hidden="true"><use href="#i-x"/></svg></button></header>
-  <aside id="sb"><div class="logo"><svg aria-hidden="true"><use href="#i-cubo"/></svg><span>Forma<i>3D</i> Studio</span></div>
+  <aside id="sb"><button class="logo ir-inicio" type="button" aria-label="Forma3D, volver al inicio"><svg aria-hidden="true"><use href="#i-cubo"/></svg><span>Forma<i>3D</i> Studio</span></button>
     <nav class="sb-nav" aria-label="Estudio">
       <button data-v="home" class="on"><svg aria-hidden="true"><use href="#i-cubo"/></svg><span>Visor</span></button>
       <button data-v="space"><svg aria-hidden="true"><use href="#i-espacio"/></svg><span>Mi espacio</span></button>
@@ -131,7 +132,7 @@
         <div class="ov on" id="ld"><div><div class="sp"></div><p>Preparando modelos…</p></div></div>
         <div class="ov" id="er"><div><b>No se pudo cargar el modelo</b><p id="em"></p></div></div>
         <div class="fondos" id="fondos" hidden role="group" aria-label="Color de fondo">
-          <button class="sw" data-bg="radial-gradient(circle at 50% 40%,#1b1745,#080912)" style="--c:#1b1745" aria-label="Violeta"></button><button class="sw" data-bg="#05060d" style="--c:#05060d" aria-label="Negro"></button><button class="sw" data-bg="#2a2f45" style="--c:#2a2f45" aria-label="Gris"></button><button class="sw" data-bg="linear-gradient(160deg,#0f3d4a,#07121a)" style="--c:#0f3d4a" aria-label="Turquesa"></button><button class="sw" data-bg="#e8eaf2" style="--c:#e8eaf2" aria-label="Claro"></button></div>
+          <button class="sw" data-bg="radial-gradient(circle at 50% 40%,#3d0f26,#0d0409)" style="--c:#3d0f26" aria-label="Violeta"></button><button class="sw" data-bg="#05060d" style="--c:#05060d" aria-label="Negro"></button><button class="sw" data-bg="#2a2f45" style="--c:#2a2f45" aria-label="Gris"></button><button class="sw" data-bg="linear-gradient(160deg,#0f3d4a,#07121a)" style="--c:#0f3d4a" aria-label="Turquesa"></button><button class="sw" data-bg="#e8eaf2" style="--c:#e8eaf2" aria-label="Claro"></button></div>
         <div class="tl" role="toolbar" aria-label="Herramientas del visor">
           <div class="seg" role="group" aria-label="Vistas"><button class="on" data-cam="i" title="Vista libre">Libre</button><button data-cam="f" title="Vista frontal">Frente</button><button data-cam="s" title="Vista lateral">Lado</button><button data-cam="t" title="Vista superior">Arriba</button></div>
           <span class="sep"></span>
@@ -179,6 +180,8 @@
       </div></div></section>
   </main>
 </div>
+<button class="flota btn btn-r" id="flota" type="button" aria-label="Abrir estudio" data-go="home"><svg aria-hidden="true"><use href="#i-cubo"/></svg>Abrir estudio</button>
+<canvas id="chispas" aria-hidden="true"></canvas>
 <audio id="clic-audio" src="resources/sounds/click.wav" preload="auto" playsinline></audio><div class="aviso" id="aviso" role="status" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/exporters/GLTFExporter.js"></script>
-<script src="frontend/js/script.js" defer></script></body></html>
+<script src="frontend/js/script.js" defer></script><script src="frontend/js/efectos.js" defer></script></body></html>

@@ -31,7 +31,7 @@ document.addEventListener("pointerdown",e=>{var run=AC&&AC.state==="running";des
 document.addEventListener("pointermove",e=>{if(dn&&Math.hypot(e.clientX-dn.x,e.clientY-dn.y)>10)dn=null},{passive:true});
 document.addEventListener("pointercancel",()=>{dn=null},{passive:true});
 document.addEventListener("pointerup",e=>{var d=dn;dn=null;if(d&&d.el.contains(e.target)&&Date.now()-d.t<800&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<=10){ult=Date.now();suena()}},{passive:true});
-document.addEventListener("click",e=>{if(e.detail===0&&esB(e)&&Date.now()-ult>600)suena()});
+document.addEventListener("click",e=>{if(e.isTrusted&&e.detail===0&&esB(e)&&Date.now()-ult>600)suena()});
 
 /* un solo interruptor de sonido, reflejado en todos los botones */
 function syncSon(){seguro(()=>{
@@ -139,7 +139,7 @@ observa($$(".cab,.paso,.feat,.ct-grid>*"));
 })();
 
 /* ================= GALERÍA Y ESTUDIO ================= */
-var META=[{id:"robot",n:"Robot",c:"Personaje",a:"#22d3ee"},{id:"car",n:"Automóvil",c:"Vehículo",a:"#7c5cff"},{id:"chair",n:"Silla",c:"Mobiliario",a:"#6d8cff"},{id:"lamp",n:"Lámpara",c:"Iluminación",a:"#fbbf24"},{id:"head",n:"Auriculares",c:"Audio",a:"#a78bfa"},{id:"cam",n:"Cámara",c:"Fotografía",a:"#3b82f6"},{id:"deco",n:"Objeto decorativo",c:"Decoración",a:"#e0b34f"},{id:"table",n:"Mesa con estante",c:"Mobiliario",a:"#d08a52"}];
+var META=[{id:"robot",n:"Robot",c:"Personaje",a:"#3dffd0"},{id:"car",n:"Automóvil",c:"Vehículo",a:"#ff4d2e"},{id:"chair",n:"Silla",c:"Mobiliario",a:"#ff2d78"},{id:"lamp",n:"Lámpara",c:"Iluminación",a:"#fbbf24"},{id:"head",n:"Auriculares",c:"Audio",a:"#ff9a5c"},{id:"cam",n:"Cámara",c:"Fotografía",a:"#ffd23f"},{id:"deco",n:"Objeto decorativo",c:"Decoración",a:"#e0b34f"},{id:"table",n:"Mesa con estante",c:"Mobiliario",a:"#d08a52"}];
 var DM={};
 var kb=n=>n>1048576?(n/1048576).toFixed(2)+" MB":(n/1024).toFixed(1)+" KB";
 var v=null,hv=null,tv=null;
@@ -185,6 +185,16 @@ $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 $$("#sb [data-v]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
 $("#cl").addEventListener("click",cierra);$("#cl2").addEventListener("click",cierra);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&st.classList.contains("on")&&!/INPUT|SELECT|TEXTAREA/.test((document.activeElement||{}).tagName||""))cierra()});
+
+/* ---------- el nombre de la marca siempre regresa al inicio ---------- */
+$$(".ir-inicio").forEach(b=>b.addEventListener("click",e=>{
+  e.preventDefault();
+  if(st.classList.contains("on"))cierra();
+  if(menuAbierto)$("#menu-abrir").click();
+  $("#hd").classList.remove("oculto");
+  window.scrollTo({top:0,behavior:RED?"auto":"smooth"});
+  try{history.replaceState(null,"",location.pathname+location.search)}catch(x){}
+}));
 
 /* ---------- inspector: pestañas y panel deslizable en móvil ---------- */
 seguro(()=>{
@@ -242,7 +252,7 @@ db.catch(()=>{});
 var tx=async(m,f)=>{var d=await db;return new Promise((ok,no)=>{var r=f(d.transaction("m",m).objectStore("m"));r.onsuccess=()=>ok(r.result);r.onerror=no})};
 async function gal(){var el=$("#g4");
   try{var a=(await tx("readonly",s=>s.getAll())).sort((x,y)=>y.date-x.date);
-    el.replaceChildren.apply(el,a.length?a.map(r=>{var d=document.createElement("article");d.className="tj mini";d.style.setProperty("--ac","#7c5cff");d.style.cursor="default";
+    el.replaceChildren.apply(el,a.length?a.map(r=>{var d=document.createElement("article");d.className="tj mini";d.style.setProperty("--ac","#ff4d2e");d.style.cursor="default";
       d.innerHTML='<div class="tj-esc"><span class="tj-cat">'+esc(r.fmt)+'</span><i class="tj-halo"></i><img class="tj-img" alt="" src="'+r.th+'"></div><div class="tj-cuerpo"><h3 title="'+esc(r.name)+'">'+esc(r.name)+'</h3><small class="s">'+new Date(r.date).toLocaleDateString("es")+'</small><div class="acc"><button class="btn btn-l" type="button">Abrir</button><button class="btn btn-l peligro" type="button" aria-label="Eliminar '+esc(r.name)+'"><svg aria-hidden="true"><use href="#i-papelera"/></svg></button></div></div><i class="tj-brillo"></i>';
       var b=d.querySelectorAll("button");
       b[0].onclick=()=>{if(!v)return toast("El visor 3D no está disponible");go("home");v.open(new File([r.blob],r.name),r.name)};
@@ -261,12 +271,12 @@ function iniciar3D(){
   var B=(w,h,d)=>new T.BoxGeometry(w,h,d),C=(r,h,s)=>new T.CylinderGeometry(r,r,h,s||32),S=r=>new T.SphereGeometry(r,24,16);
   var G=function(){var g=new T.Group();g.add.apply(g,arguments);return g};
   var BUILD={
-  robot:()=>{var a=mt(0xc9ccdd,.6,.3),d=mt(0x2b2f4a,.5,.5),e=mt(0x22d3ee,0,.3,0x22d3ee);return G(P(B(.9,1,.6),a,0,.9,0,"Torso"),P(B(.7,.55,.55),a,0,1.75,0,"Cabeza"),P(S(.09),e,-.17,1.78,.28,"Ojo"),P(S(.09),e,.17,1.78,.28,"Ojo"),P(C(.03,.35),d,0,2.2,0,"Antena"),P(S(.07),mt(0x7c5cff,0,.3,0x7c5cff),0,2.4,0,"Luz"),P(B(.2,.8,.2),d,-.62,.95,0,"Brazo"),P(B(.2,.8,.2),d,.62,.95,0,"Brazo"),P(B(.25,.5,.3),d,-.22,.25,0,"Pierna"),P(B(.25,.5,.3),d,.22,.25,0,"Pierna"))},
-  car:()=>{var p=mt(0x6d4aff,.8,.22),k=mt(0x111118,.2,.8);return G.apply(null,[P(B(2.4,.5,1),p,0,.45,0,"Carrocería"),P(B(1.2,.45,.9),mt(0x9fd4ff,.9,.1),-.1,.92,0,"Cabina")].concat([[-.8,.5],[.8,.5],[-.8,-.5],[.8,-.5]].map(a=>P(C(.28,.2),k,a[0],.28,a[1]*1.1,"Rueda",Math.PI/2))))},
-  chair:()=>{var w=mt(0xb07a4a,0,.7),s=mt(0x4a5fd0,0,.9);return G.apply(null,[P(B(1,.12,1),s,0,.6,0,"Asiento"),P(B(1,.9,.12),s,0,1.1,-.44,"Respaldo")].concat([[-.4,-.4],[.4,-.4],[-.4,.4],[.4,.4]].map(a=>P(B(.1,.6,.1),w,a[0],.3,a[1],"Pata"))))},
+  robot:()=>{var a=mt(0xc9ccdd,.6,.3),d=mt(0x45263a,.5,.5),e=mt(0x3dffd0,0,.3,0x3dffd0);return G(P(B(.9,1,.6),a,0,.9,0,"Torso"),P(B(.7,.55,.55),a,0,1.75,0,"Cabeza"),P(S(.09),e,-.17,1.78,.28,"Ojo"),P(S(.09),e,.17,1.78,.28,"Ojo"),P(C(.03,.35),d,0,2.2,0,"Antena"),P(S(.07),mt(0xff4d2e,0,.3,0xff4d2e),0,2.4,0,"Luz"),P(B(.2,.8,.2),d,-.62,.95,0,"Brazo"),P(B(.2,.8,.2),d,.62,.95,0,"Brazo"),P(B(.25,.5,.3),d,-.22,.25,0,"Pierna"),P(B(.25,.5,.3),d,.22,.25,0,"Pierna"))},
+  car:()=>{var p=mt(0xff4d2e,.8,.22),k=mt(0x111118,.2,.8);return G.apply(null,[P(B(2.4,.5,1),p,0,.45,0,"Carrocería"),P(B(1.2,.45,.9),mt(0x9fd4ff,.9,.1),-.1,.92,0,"Cabina")].concat([[-.8,.5],[.8,.5],[-.8,-.5],[.8,-.5]].map(a=>P(C(.28,.2),k,a[0],.28,a[1]*1.1,"Rueda",Math.PI/2))))},
+  chair:()=>{var w=mt(0xb07a4a,0,.7),s=mt(0xe0146b,0,.9);return G.apply(null,[P(B(1,.12,1),s,0,.6,0,"Asiento"),P(B(1,.9,.12),s,0,1.1,-.44,"Respaldo")].concat([[-.4,-.4],[.4,-.4],[-.4,.4],[.4,.4]].map(a=>P(B(.1,.6,.1),w,a[0],.3,a[1],"Pata"))))},
   lamp:()=>{var m=mt(0x1d1f33,.8,.3);return G(P(C(.4,.08),m,0,.04,0,"Base"),P(C(.04,1.6),m,0,.88,0,"Soporte"),P(new T.CylinderGeometry(.25,.55,.5,32,1,true),new T.MeshStandardMaterial({color:0xe9d5ff,roughness:.6,side:T.DoubleSide}),0,1.8,0,"Pantalla"),P(S(.15),mt(0xfff1b0,0,.3,0xffe58a),0,1.65,0,"Bombilla"))},
-  head:()=>{var m=mt(0x25264a,.6,.35),a=mt(0x7c5cff,.5,.3);return G(P(new T.TorusGeometry(.7,.06,16,48,Math.PI),m,0,0,0,"Diadema"),P(C(.3,.22),a,-.7,0,0,"Almohadilla L",0,Math.PI/2),P(C(.3,.22),a,.7,0,0,"Almohadilla R",0,Math.PI/2),P(C(.22,.3),m,-.82,0,0,"Carcasa L",0,Math.PI/2),P(C(.22,.3),m,.82,0,0,"Carcasa R",0,Math.PI/2))},
-  cam:()=>{var b=mt(0x1c1d2b,.5,.5);return G(P(B(1.4,.8,.6),b,0,.5,0,"Cuerpo"),P(C(.3,.5),mt(0x8890b0,.9,.2),0,.5,.5,"Objetivo",Math.PI/2),P(C(.2,.1),mt(0x3b82f6,.9,.05),0,.5,.78,"Cristal",Math.PI/2),P(B(.5,.18,.3),b,-.3,1,0,"Visor"),P(B(.25,.12,.1),mt(0xeeeeee,0,.4),.5,.95,.3,"Flash"))},
+  head:()=>{var m=mt(0x3a2230,.6,.35),a=mt(0xff4d2e,.5,.3);return G(P(new T.TorusGeometry(.7,.06,16,48,Math.PI),m,0,0,0,"Diadema"),P(C(.3,.22),a,-.7,0,0,"Almohadilla L",0,Math.PI/2),P(C(.3,.22),a,.7,0,0,"Almohadilla R",0,Math.PI/2),P(C(.22,.3),m,-.82,0,0,"Carcasa L",0,Math.PI/2),P(C(.22,.3),m,.82,0,0,"Carcasa R",0,Math.PI/2))},
+  cam:()=>{var b=mt(0x1c1d2b,.5,.5);return G(P(B(1.4,.8,.6),b,0,.5,0,"Cuerpo"),P(C(.3,.5),mt(0x8890b0,.9,.2),0,.5,.5,"Objetivo",Math.PI/2),P(C(.2,.1),mt(0xffd23f,.9,.05),0,.5,.78,"Cristal",Math.PI/2),P(B(.5,.18,.3),b,-.3,1,0,"Visor"),P(B(.25,.12,.1),mt(0xeeeeee,0,.4),.5,.95,.3,"Flash"))},
   deco:()=>G(P(C(.5,.15),mt(0x1d1f33,.3,.6),0,.08,0,"Pedestal"),P(new T.TorusKnotGeometry(.5,.16,128,16),mt(0xe0b34f,1,.2),0,.95,0,"Nudo")),
   table:()=>{var w=mt(0x8a5a36,0,.65);return G.apply(null,[P(B(2,.1,1.1),w,0,1,0,"Tablero"),P(B(1.8,.06,.9),w,0,.4,0,"Estante")].concat([[-.9,-.48],[.9,-.48],[-.9,.48],[.9,.48]].map(a=>P(B(.1,1,.1),mt(0x2a2c40,.6,.4),a[0],.5,a[1],"Pata"))))}};
   var dis=o=>{if(o.isMesh){o.geometry.dispose();[].concat(o.material).forEach(m=>{for(var k in m)if(m[k]&&m[k].isTexture)m[k].dispose();m.dispose()})}};
@@ -274,11 +284,11 @@ function iniciar3D(){
   class Vis{
     constructor(cv,o){o=o||{};this.cv=cv;
       var r=this.r=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:!!o.pd});r.shadowMap.enabled=true;r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;
-      var s=this.s=new T.Scene(),c=this.c=new T.PerspectiveCamera(38,1,.1,100);s.add(new T.HemisphereLight(0xcfd8ff,0x20204a,.8));
+      var s=this.s=new T.Scene(),c=this.c=new T.PerspectiveCamera(38,1,.1,100);s.add(new T.HemisphereLight(0xffe6da,0x3a1426,.8));
       var k=this.key=new T.DirectionalLight(0xffffff,1.5);k.position.set(3,5,3);k.castShadow=true;k.shadow.mapSize.set(1024,1024);Object.assign(k.shadow.camera,{left:-3,right:3,top:3,bottom:-3});s.add(k);
-      this.rim=new T.PointLight(0x7c5cff,1.8,0);this.rim.position.set(-3,2,-3);this.fill=new T.PointLight(0x3b82f6,1.2,0);this.fill.position.set(3,1,-2);s.add(this.rim,this.fill);
+      this.rim=new T.PointLight(0xff4d2e,1.8,0);this.rim.position.set(-3,2,-3);this.fill=new T.PointLight(0xffd23f,1.2,0);this.fill.position.set(3,1,-2);s.add(this.rim,this.fill);
       this.gr=new T.Mesh(new T.PlaneGeometry(20,20),new T.ShadowMaterial({opacity:.35}));this.gr.rotation.x=-Math.PI/2;this.gr.receiveShadow=true;s.add(this.gr);
-      this.grid=new T.GridHelper(8,16,0x7c5cff,0x3a3f6a);this.grid.visible=false;this.grid.material.transparent=true;this.grid.material.opacity=.55;s.add(this.grid);
+      this.grid=new T.GridHelper(8,16,0xff4d2e,0x6a2a44);this.grid.visible=false;this.grid.material.transparent=true;this.grid.material.opacity=.55;s.add(this.grid);
       this.pivot=new T.Group();s.add(this.pivot);this.t={};this.k=1;this.vis=false;this.fix=o.fixed;
       this.ctl=new T.OrbitControls(c,cv);this.ctl.enableDamping=true;this.cam("i");
       if(o.fixed){r.setSize(o.fixed,o.fixed,false);c.aspect=1;c.updateProjectionMatrix()}

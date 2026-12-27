@@ -52,6 +52,17 @@ La aplicación está construida con **JavaScript y Three.js**, y trabaja con mod
 
 ---
 
+## 🌈 Capa visual
+
+- Fondo 3D propio en WebGL (esfera que se deforma, cubos y olas de puntos).
+- Mini escenas 3D en CSS, chispas al tocar, tarjetas con borde animado.
+- La portada cambia de modelo sola hasta que la tocas.
+- El nombre de la marca regresa al inicio desde cualquier barra.
+
+Archivos: `frontend/css/efectos.css` y `frontend/js/efectos.js`.
+
+---
+
 ## 🧰 Tecnologías utilizadas
 
 ### 🖥️ Frontend
