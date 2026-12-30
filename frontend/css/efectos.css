@@ -96,3 +96,15 @@ html{overflow-x:clip}
   .flota{left:auto;right:12px;translate:0 140px;width:58px;height:58px;min-height:58px;padding:0;font-size:0;gap:0}
   .flota.ve{translate:0 0}.flota svg{width:26px;height:26px}
 }
+
+/* ---------- correcciones: tildes y letras recortadas ---------- */
+.pt h1{line-height:1.18;letter-spacing:.01em}
+.pt h1 .pal{padding:.12em .06em .04em;margin:-.12em -.06em -.04em}
+.js .pt h1 .pal>span{transform:translateY(125%)}
+.listo .pt h1 .pal>span{transform:none}
+.tit{line-height:1.2;letter-spacing:.015em;padding-block:.08em}
+.en-nom,.pg-cab h2{line-height:1.2}
+
+/* ---------- corrección: miniaturas cortadas al subir ---------- */
+.dock{padding-block:18px 16px;margin-top:0}
+.pt h1 .rojo{filter:none} /* evitaba ver recuadros detrás de las palabras */
