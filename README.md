@@ -1,192 +1,179 @@
+# Forma3D AI
 
 <div align="center">
 
-# Forma3D AI
-
-### Estudio interactivo de visualización y personalización 3D
-
 <img src="resources/images/icono.svg" width="110" alt="Logo de Forma3D AI">
 
-<br>
-
-**Explora · Visualiza · Personaliza · Exporta**
-
-<br>
+**Estudio web interactivo para visualizar, modificar y exportar modelos 3D**
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/es/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/es/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/es/docs/Web/JavaScript)
-[![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
-[![WebGL](https://img.shields.io/badge/WebGL-990000?style=for-the-badge&logo=webgl&logoColor=white)](https://developer.mozilla.org/es/docs/Web/API/WebGL_API)
-[![GLTF](https://img.shields.io/badge/GLB%20%2F%20GLTF-3D%20Models-6E56CF?style=for-the-badge)](https://www.khronos.org/gltf/)
-[![IndexedDB](https://img.shields.io/badge/IndexedDB-Local%20Storage-4479A1?style=for-the-badge)](https://developer.mozilla.org/es/docs/Web/API/IndexedDB_API)
-[![Web Audio API](https://img.shields.io/badge/Web_Audio_API-Audio-8B5CF6?style=for-the-badge&logo=webaudio&logoColor=white)](https://developer.mozilla.org/es/docs/Web/API/Web_Audio_API)
+[![Three.js](https://img.shields.io/badge/Three.js-0.128.0-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
 
 </div>
 
----
+## Acerca del proyecto
 
-## 📖 ¿Qué es Forma3D AI?
+Forma3D AI es una aplicación web estática que permite explorar modelos tridimensionales en el navegador. Incluye ocho modelos de demostración generados desde JavaScript al iniciar, además de carga local de archivos `.glb` y `.gltf`.
 
-Forma3D AI es un estudio web interactivo para explorar, visualizar y personalizar modelos tridimensionales directamente desde el navegador. Ofrece un espacio de trabajo que reúne un visor 3D, controles de cámara, herramientas de transformación, opciones de personalización y gestión de archivos.
+El proyecto no incluye un backend ni genera modelos mediante inteligencia artificial. Las imágenes de referencia son únicamente visuales y no se envían a ningún servicio externo.
 
-La aplicación está construida con **JavaScript y Three.js**, y trabaja con modelos en formatos **GLB y GLTF**, sin requerir un backend propio ni instalar programas adicionales.
+## Funciones principales
 
-> El nombre Forma3D AI representa la visión del proyecto. La generación automática de modelos 3D mediante inteligencia artificial es una posible evolución, no una función que deba darse por implementada en esta versión.
+- Visualización 3D con rotación, acercamiento y desplazamiento.
+- Ocho modelos de demostración generados en el navegador.
+- Carga de archivos GLB y GLTF desde el dispositivo.
+- Controles de cámara: libre, frontal, lateral y superior.
+- Auto-rotación, luces, rejilla, modo malla y fondos personalizables.
+- Inspector de posición, escala y rotación.
+- Edición de color, metalicidad y rugosidad de materiales compatibles.
+- Captura PNG de la vista actual.
+- Exportación GLB con las transformaciones aplicadas.
+- Descarga del archivo original cargado.
+- Guardado local de modelos en `IndexedDB`, desde **Mi espacio**.
+- Carga de imágenes PNG, JPG o WEBP como referencia visual.
+- Fondo WebGL animado y efectos visuales adaptados a la interfaz.
+- Sonido de interacción configurable y preferencia guardada en `localStorage`.
+- Diseño adaptable para escritorio y dispositivos móviles.
 
----
-
-## ✨ Características principales
-
-- 🧊 **Visualización 3D interactiva** — Explora modelos tridimensionales dentro de un visor basado en Three.js.
-- 📦 **Compatibilidad GLB y GLTF** — Carga modelos 3D en formatos ampliamente utilizados.
-- 📂 **Importación local** — Abre archivos desde el dispositivo.
-- 🎨 **Personalización visual** — Ajusta materiales y colores disponibles en el modelo.
-- 🔄 **Transformaciones 3D** — Modifica posición, rotación y escala de los objetos.
-- 🎥 **Controles de cámara** — Rota, acerca, aleja y desplaza la vista para inspeccionar cada modelo.
-- 🖼️ **Imágenes de referencia** — Incorpora imágenes como apoyo visual durante el trabajo.
-- 💾 **Almacenamiento en el navegador** — Conserva información y modelos localmente mediante las capacidades de almacenamiento del navegador.
-- 📤 **Exportación 3D** — Exporta modelos en formato GLB.
-- 📱 **Interfaz adaptable** — Experiencia diseñada para diferentes tamaños de pantalla.
-- 🔊 **Efectos de sonido** — Interacciones acompañadas de sonidos que pueden activarse o desactivarse.
-
----
-
-## 🌈 Capa visual
-
-- Fondo 3D propio en WebGL (esfera que se deforma, cubos y olas de puntos).
-- Mini escenas 3D en CSS, chispas al tocar, tarjetas con borde animado.
-- La portada cambia de modelo sola hasta que la tocas.
-- El nombre de la marca regresa al inicio desde cualquier barra.
-
-Archivos: `frontend/css/efectos.css` y `frontend/js/efectos.js`.
-
----
-
-## 🧰 Tecnologías utilizadas
-
-### 🖥️ Frontend
+## Tecnologías
 
 | Tecnología | Uso |
 |---|---|
-| HTML5 | Estructura y contenido de la aplicación |
-| CSS3 | Diseño visual, animaciones y adaptación a distintos dispositivos |
-| JavaScript ES6+ | Lógica, eventos e interactividad |
-| Three.js | Escena, cámara y renderizado de modelos 3D |
-| WebGL | Renderizado gráfico acelerado por hardware |
-| OrbitControls | Rotación, zoom y desplazamiento de la cámara |
+| HTML5 | Estructura de la portada y el estudio |
+| CSS3 | Diseño, animaciones y diseño adaptable |
+| JavaScript ES6 | Interactividad y construcción de modelos |
+| Three.js 0.128.0 | Escena, cámara, luces y renderizado |
+| OrbitControls | Navegación de la cámara |
+| GLTFLoader | Lectura de archivos GLB y GLTF |
+| GLTFExporter | Exportación binaria GLB |
+| IndexedDB | Conservación local de modelos cargados |
+| LocalStorage | Preferencia de sonido y configuración |
+| Web Audio API | Efectos de clic y transición |
+| WebGL | Fondo gráfico animado y visor 3D |
 
-### 🧊 Modelos 3D
+Three.js y sus complementos se cargan desde jsDelivr. La aplicación necesita conexión a Internet la primera vez o hasta que esos recursos queden disponibles en caché del navegador.
 
-| Tecnología | Uso |
-|---|---|
-| GLTFLoader | Carga de modelos GLB y GLTF |
-| GLTFExporter | Exportación de modelos al formato GLB |
-| GLB / GLTF | Formatos utilizados para los recursos tridimensionales |
+## Ejecución local
 
-### 💾 APIs del navegador
+### Requisitos
 
-| Tecnología | Uso |
-|---|---|
-| IndexedDB | Almacenamiento local de datos y modelos |
-| LocalStorage | Conservación de preferencias de la aplicación |
-| Web Audio API | Gestión y reproducción de efectos de sonido |
-| Fetch API | Carga de recursos de la aplicación |
+- Navegador moderno con soporte WebGL.
+- Conexión a Internet para descargar las bibliotecas 3D desde jsDelivr.
+- Servidor HTTP local. No se debe abrir el archivo exclusivamente como `file://`.
 
----
+### Con Visual Studio Code
 
-## 🚀 Instalación y ejecución
+1. Abre la carpeta del proyecto.
+2. Instala la extensión **Live Server**.
+3. Pulsa **Go Live** o abre `index.html` con Live Server.
 
-### Requisitos previos
+### Con Python
 
-- Un navegador moderno compatible con WebGL.
-- Git (opcional, para clonar el repositorio).
-- Conexión a internet para cargar Three.js desde CDN.
-
-### 1. Clonar el repositorio
+Desde la raíz del proyecto:
 
 ```bash
-git clone https://github.com/TU-USUARIO/Forma3DAI.git
+python -m http.server 5500
 ```
 
-### 2. Entrar al directorio
+Después visita:
+
+```text
+http://localhost:5500
+```
+
+### Con Node.js
+
+Si tienes `npx` disponible:
 
 ```bash
-cd Forma3DAI
+npx serve .
 ```
 
-### 3. Ejecutar el proyecto
+No es necesario instalar paquetes ni ejecutar una compilación.
 
-Puedes abrir `index.html` mediante un servidor local, por ejemplo, con la extensión **Live Server** de Visual Studio Code.
+## Uso básico
 
-También puedes utilizar cualquier servidor HTTP estático.
+1. Abre el sitio y espera a que se generen los modelos de demostración.
+2. Selecciona uno de la galería o desde **Modelos de demostración**.
+3. Usa el visor para girar, acercar o alejar el modelo.
+4. Ajusta la cámara, la rejilla, las luces, el fondo o el modo malla desde la barra de herramientas.
+5. Abre el panel **Ajustar** para cambiar posición, escala o rotación.
+6. En **Materiales**, modifica los controles disponibles para cada material.
+7. Desde **Exportar**, descarga un GLB transformado, el archivo original o una captura PNG.
 
-> No se requiere configurar un backend, instalar dependencias de servidor ni crear una base de datos.
+### Cargar un modelo propio
 
----
+En el visor, pulsa **Cargar GLB** o entra en **Mi espacio**. Los formatos admitidos son:
 
-## 📁 Estructura del proyecto
+- `.glb`
+- `.gltf`
+
+Al cargar un modelo desde el visor se intenta guardar una copia en `IndexedDB`. Si el navegador bloquea el almacenamiento, el modelo puede abrirse durante la sesión actual, pero no permanecerá en **Mi espacio**.
+
+## Estructura del proyecto
 
 ```text
 Forma3DAI/
-│
-├── index.html                # Estructura principal de la aplicación
+├── index.html
+├── README.md
 ├── frontend/
 │   ├── css/
-│   │   └── styles.css        # Estilos, diseño adaptable y animaciones
+│   │   ├── styles.css
+│   │   └── efectos.css
 │   └── js/
-│       └── script.js         # Lógica e interacciones de la aplicación
+│       ├── script.js
+│       └── efectos.js
 └── resources/
     ├── fonts/
-    │   ├── font_archivo.woff2
-    │   ├── font_b400.woff2
-    │   ├── font_b500.woff2
-    │   └── font_b600.woff2
     ├── images/
-    │   └── icono.svg         # Identidad gráfica e icono del proyecto
+    │   └── icono.svg
     └── sounds/
-        ├── click.wav         # Efecto de sonido de interacción
-        └── whoosh.wav        # Efecto de sonido de transición
+        ├── click.wav
+        └── whoosh.wav
 ```
 
----
+- `index.html`: interfaz completa, estructura del estudio y carga de librerías.
+- `frontend/js/script.js`: visor 3D, navegación, modelos, almacenamiento e exportación.
+- `frontend/js/efectos.js`: fondo WebGL, animaciones y efectos visuales.
+- `frontend/css/styles.css`: estilos principales del sitio y el estudio.
+- `frontend/css/efectos.css`: estilos de la capa visual animada.
 
-## 🔐 Almacenamiento y privacidad
+## Limitaciones actuales
 
-Forma3D AI está planteado para funcionar desde el navegador:
+- No genera imágenes ni modelos 3D mediante IA.
+- Los modelos GLTF que dependen de archivos externos pueden no cargar correctamente.
+- El almacenamiento depende de las políticas y el espacio disponible del navegador.
+- Algunas funciones WebGL o IndexedDB requieren permisos o compatibilidad del navegador.
+- El proyecto no tiene actualmente un sistema de compilación, pruebas automáticas ni backend.
 
-- Los archivos se procesan en el entorno del cliente.
-- Los datos locales pueden conservarse mediante las APIs de almacenamiento del navegador.
-- No necesita un backend propio para las funciones incluidas en esta versión.
-- Three.js y sus complementos se cargan desde una CDN externa.
+## Contribuir
 
----
+1. Haz un fork del repositorio.
+2. Crea una rama: `git checkout -b mejora/nueva-funcion`.
+3. Realiza cambios pequeños y verificables.
+4. Prueba la aplicación desde un servidor HTTP.
+5. Abre una solicitud de cambios describiendo qué modificaste y cómo probarlo.
 
-## 🛣️ Próximas mejoras
+## Instalación rápida
 
-Algunas líneas de evolución contempladas para el proyecto:
+```bash
+git clone https://github.com/Sergio-Bustos/Forma3DAI.git
+cd Forma3DAI
+python -m http.server 5500
+```
 
-- Generación de modelos 3D mediante inteligencia artificial a partir de imágenes.
-- Herramientas más avanzadas de edición de materiales y texturas.
-- Incorporación de nuevos formatos de importación y exportación.
-- Optimización y reducción de polígonos de modelos 3D.
-- Gestión avanzada de escenas, objetos y proyectos.
-- Nuevas herramientas para personalizar la iluminación y el entorno.
+## Licencia
 
----
-
-## 📜 Licencia
-
-Consulta las condiciones de uso y distribución definidas en el repositorio.
+El repositorio no incluye actualmente un archivo de licencia. Antes de reutilizar o redistribuir el proyecto fuera de la revisión personal, confirma los términos correspondientes con el propietario del repositorio.
 
 ---
 
 <div align="center">
 
-### Forma3D AI
+**Forma3D AI**
 
-**Dale forma a tus ideas en tres dimensiones.**
-
-Hecho con JavaScript y Three.js.
+Explora, ajusta y visualiza tus modelos tridimensionales directamente en el navegador.
 
 </div>
